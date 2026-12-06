@@ -5,9 +5,9 @@
   "EfficientNet-B0 fine-tuned": 0.7125
  },
  "train_seconds": {
-  "Small CNN from scratch": 875.2705037593842,
-  "EfficientNet-B0 frozen + logistic regression": 4.0,
-  "EfficientNet-B0 fine-tuned": 245.87025833129883
+  "Small CNN from scratch": 862.7943873405457,
+  "EfficientNet-B0 frozen + logistic regression": 5.0,
+  "EfficientNet-B0 fine-tuned": 277.06415843963623
  },
  "probe_table": [
   {
@@ -15,7 +15,7 @@
    "params (M)": 11.2,
    "embedding size": 512,
    "val accuracy": 0.7625,
-   "seconds": 6
+   "seconds": 7
   },
   {
    "backbone": "mobilenetv3_large_100.ra_in1k",
@@ -29,7 +29,7 @@
    "params (M)": 4.0,
    "embedding size": 1280,
    "val accuracy": 0.9,
-   "seconds": 4
+   "seconds": 5
   }
  ],
  "photos_needed": [
@@ -65,7 +65,9 @@
   }
  ],
  "test_accuracy": 0.85,
- "my_photos_accuracy": null,
- "my_photos_mixin": null,
- "note": "my_photos results are filled in when the notebook is re-run with data/my_photos/"
+ "real_world_accuracy": 0.48,
+ "real_world_mixin": {
+  "before": 0.54,
+  "after": 0.76
+ }
 }

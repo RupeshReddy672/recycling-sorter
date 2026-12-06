@@ -14,7 +14,7 @@ With only a few hundred photos, how much does a model pretrained on ImageNet bea
 
 - **400 phone photos** from [TrashNet](https://github.com/garythung/trashnet) (Gary Thung and Mindy Yang, Stanford CS 229), 80 per class, sampled with a fixed seed by `scripts/make_sample.py`. Every photo shows one item on a white poster board.
 - Split once, stratified, saved to `data/splits.csv`: **240 train / 80 validation / 80 test**.
-- **100 photos I took at home** (20 per class): a real-world test set, never used for training or model selection.
+- **100 real-world photos** from [RealWaste](https://archive.ics.uci.edu/dataset/908/realwaste) (Single, Iranmanesh and Raad, 2023; CC BY-NC-SA 4.0), 20 per class, sampled by `scripts/make_real_world_sample.py`: waste on a landfill's concrete floor. A separate test set, never used for training or model selection.
 
 ![Sample photos](images/sample_photos.png)
 
@@ -64,13 +64,17 @@ Glass is the hard class: clear jars get called plastic and dark bottles with met
 
 On correct predictions the heat sits on the object. On a clear jar misclassified as plastic, it sits on the red lid.
 
-### My own photos (real-world test)
+### Real-world test (RealWaste landfill photos)
 
-| | Accuracy |
+| Test set | Accuracy |
 | --- | --- |
-| TrashNet test set | 85.0% |
-| My 100 photos | _fill in_ |
-| Other half of my photos, after adding 50 of them to training | _fill in_ |
+| TrashNet test set (white poster board) | 85.0% |
+| RealWaste photos (landfill concrete floor) | **48.0%** |
+| Other half of RealWaste, after adding 50 RealWaste photos to training | 54.0% -> **76.0%** |
+
+![Real-world confusion matrix](images/confusion_real_world.png)
+
+The model loses 37 points outside its training conditions. Paper holds up (90%) and metal partly (70%), but cardboard (15%), glass (20%) and plastic (45%) collapse; most errors become "paper". Crushed, dirty items on concrete look nothing like clean items on white. Because the backbone is frozen, adding 50 landfill photos to training took seconds and lifted accuracy on the other 50 from 54% to 76%, while TrashNet validation stayed at 90%. Collecting data from the real setting matters more than model tuning.
 
 ## What did not work
 
@@ -82,7 +86,7 @@ On correct predictions the heat sits on the object. On a clear jar misclassified
 ```bash
 pip install -r requirements-notebook.txt
 python scripts/make_sample.py ~/Downloads/trashnet/dataset-resized --per-class 80
-# put your own photos in data/my_photos/<class>/
+python scripts/make_real_world_sample.py ~/Downloads/realwaste/RealWaste --per-class 20
 jupyter notebook recycling_sorter.ipynb   # Restart and Run All
 python app.py                             # http://127.0.0.1:7860
 pytest tests                              # 6 tests
@@ -102,8 +106,8 @@ tests/             6 pytest tests
 
 ## Next steps
 
-- Take more photos on everyday backgrounds; add them to training (seconds with a frozen backbone).
+- Train on TrashNet and RealWaste together, and test on photos from a third place (my own kitchen).
 - Add an "other / not recyclable" class so the app can say no.
 - Try fine-tuning again once there are several hundred photos per class.
 
-Built with PyTorch 2.15, timm 1.0, scikit-learn 1.9 and Gradio 6. TrashNet is MIT-licensed; please cite the [TrashNet repository](https://github.com/garythung/trashnet) if you use it.
+Built with PyTorch 2.15, timm 1.0, scikit-learn 1.9 and Gradio 6. TrashNet is MIT-licensed ([repository](https://github.com/garythung/trashnet)). RealWaste is CC BY-NC-SA 4.0: S. Single, S. Iranmanesh and R. Raad, "RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification Using Deep Learning", *Information* 14(12), 633, 2023.
