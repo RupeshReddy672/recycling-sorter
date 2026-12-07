@@ -32,21 +32,21 @@ The largest model transferred worst. Measure; do not assume.
 
 ### Three approaches (validation set)
 
-| Approach | Weights trained | Val accuracy | Train time (2-core CPU) |
+| Approach | Weights trained | Val accuracy | Train time (Apple GPU, MPS) |
 | --- | --- | --- | --- |
-| Small CNN from scratch | 1.17 M | 56.2% | 14.6 min |
-| EfficientNet-B0, fully fine-tuned (discriminative learning rates) | 4.01 M | 71.2% | 4.1 min |
-| **EfficientNet-B0 frozen + logistic regression** | 6,405 | **90.0%** | 4 s |
+| Small CNN from scratch | 1.17 M | 55.0% | 1.3 min |
+| EfficientNet-B0, fully fine-tuned (discriminative learning rates) | 4.01 M | 73.8% | 0.9 min |
+| **EfficientNet-B0 frozen + logistic regression** | 6,405 | **90.0%** | seconds |
 
 ![Learning curves](images/learning_curves.png)
 
-With 48 photos per class, fine-tuning 4 million weights overfits (95% train vs 71% validation). Freezing the backbone and training only a linear classifier on its embeddings wins by 19 points. The logistic regression is then folded into the network's final `nn.Linear` layer, so the deployed model is a single PyTorch network.
+With 48 photos per class, fine-tuning 4 million weights overfits (95% train vs 74% validation). Freezing the backbone and training only a linear classifier on its embeddings wins by 16 points. The logistic regression is then folded into the network's final `nn.Linear` layer, so the deployed model is a single PyTorch network.
 
 ### How many photos do you need?
 
 ![Photos needed](images/photos_needed.png)
 
-Five photos per class with a pretrained backbone (71.5%) beat 48 per class from scratch (56.2%). Accuracy is still rising at 48.
+Five photos per class with a pretrained backbone (71.8%) beat 48 per class from scratch (55.0%). Accuracy is still rising at 48.
 
 ### Test set (used once)
 

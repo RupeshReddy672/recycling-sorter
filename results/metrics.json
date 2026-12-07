@@ -1,13 +1,13 @@
 {
  "val_accuracy": {
-  "Small CNN from scratch": 0.5625,
+  "Small CNN from scratch": 0.55,
   "EfficientNet-B0 frozen + logistic regression": 0.9,
-  "EfficientNet-B0 fine-tuned": 0.7125
+  "EfficientNet-B0 fine-tuned": 0.7375
  },
  "train_seconds": {
-  "Small CNN from scratch": 862.7943873405457,
-  "EfficientNet-B0 frozen + logistic regression": 5.0,
-  "EfficientNet-B0 fine-tuned": 277.06415843963623
+  "Small CNN from scratch": 78.97340202331543,
+  "EfficientNet-B0 frozen + logistic regression": 3.0,
+  "EfficientNet-B0 fine-tuned": 55.08467698097229
  },
  "probe_table": [
   {
@@ -15,27 +15,27 @@
    "params (M)": 11.2,
    "embedding size": 512,
    "val accuracy": 0.7625,
-   "seconds": 7
+   "seconds": 4
   },
   {
    "backbone": "mobilenetv3_large_100.ra_in1k",
    "params (M)": 4.2,
    "embedding size": 1280,
    "val accuracy": 0.875,
-   "seconds": 3
+   "seconds": 5
   },
   {
    "backbone": "efficientnet_b0.ra_in1k",
    "params (M)": 4.0,
    "embedding size": 1280,
    "val accuracy": 0.9,
-   "seconds": 5
+   "seconds": 3
   }
  ],
  "photos_needed": [
   {
    "per_class": 5,
-   "mean": 0.715,
+   "mean": 0.7175,
    "min": 0.5875,
    "max": 0.7875
   },
