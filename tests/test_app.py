@@ -63,3 +63,13 @@ def test_app_function_runs():
     assert len(probs) == 5 and cam.shape == (224, 224, 3)
     assert "confident" in note or "Not sure" in note
     assert app.sort_item(None)[0] is None
+
+
+def test_streamlit_app_classifies_an_example():
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=60).run()
+    assert not at.exception
+    at.selectbox[0].select("cardboard_1").run()
+    assert not at.exception
+    assert "Cardboard" in at.success[0].value

@@ -1,6 +1,6 @@
 # Recycling Sorter: transfer learning on 400 photos
 
-**Live demo:** https://huggingface.co/spaces/RupeshReddy672/recycling-sorter
+**Live demo:** https://recycling-sorter-rr672.streamlit.app
 
 Point a phone at household waste and the app says which bin it belongs in (cardboard, glass, metal, paper or plastic), with a Grad-CAM heatmap showing where the model looked.
 
@@ -88,8 +88,9 @@ pip install -r requirements-notebook.txt
 python scripts/make_sample.py ~/Downloads/trashnet/dataset-resized --per-class 80
 python scripts/make_real_world_sample.py ~/Downloads/realwaste/RealWaste --per-class 20
 jupyter notebook recycling_sorter.ipynb   # Restart and Run All
-python app.py                             # http://127.0.0.1:7860
-pytest tests                              # 6 tests
+streamlit run streamlit_app.py            # http://localhost:8501 (the deployed version)
+python app.py                             # Gradio version, http://127.0.0.1:7860
+pytest tests                              # 7 tests
 ```
 
 ## Project structure
@@ -100,8 +101,9 @@ src/model.py       small CNN, pretrained timm models, embeddings
 src/engine.py      training loop (AdamW, one-cycle, label smoothing, best epoch)
 src/gradcam.py     Grad-CAM with forward and backward hooks
 src/inference.py   load the bundle, classify, explain (used by the app)
-app.py             Gradio app
-tests/             6 pytest tests
+streamlit_app.py   Streamlit app (deployed on Streamlit Community Cloud)
+app.py             Gradio app (same model; for Hugging Face Spaces)
+tests/             7 pytest tests
 ```
 
 ## Next steps
