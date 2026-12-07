@@ -90,7 +90,7 @@ python scripts/make_real_world_sample.py ~/Downloads/realwaste/RealWaste --per-c
 jupyter notebook recycling_sorter.ipynb   # Restart and Run All
 streamlit run streamlit_app.py            # http://localhost:8501 (the deployed version)
 python app.py                             # Gradio version, http://127.0.0.1:7860
-pytest tests                              # 7 tests
+pytest tests                              # 8 tests
 ```
 
 ## Project structure
@@ -103,7 +103,7 @@ src/gradcam.py     Grad-CAM with forward and backward hooks
 src/inference.py   load the bundle, classify, explain (used by the app)
 streamlit_app.py   Streamlit app (deployed on Streamlit Community Cloud)
 app.py             Gradio app (same model; for Hugging Face Spaces)
-tests/             7 pytest tests
+tests/             8 pytest tests
 ```
 
 ## Next steps

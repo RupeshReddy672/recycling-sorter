@@ -33,9 +33,14 @@ def grad_cam(model, x, target_layer, class_idx=None):
     return cam / cam.max() if cam.max() > 0 else cam
 
 
+def jet(x):
+    """The classic blue -> cyan -> yellow -> red heatmap colors for values 0 to 1, using only NumPy."""
+    r = np.clip(1.5 - np.abs(4 * x - 3), 0, 1)
+    g = np.clip(1.5 - np.abs(4 * x - 2), 0, 1)
+    b = np.clip(1.5 - np.abs(4 * x - 1), 0, 1)
+    return np.stack([r, g, b], axis=-1)
+
+
 def overlay(image_rgb, cam, alpha=0.45):
     """Blend a heatmap (0 to 1) on top of an RGB uint8 image of the same size."""
-    import matplotlib
-
-    heat = matplotlib.colormaps["jet"](cam)[..., :3]
-    return ((1 - alpha) * image_rgb / 255.0 + alpha * heat).clip(0, 1)
+    return ((1 - alpha) * image_rgb / 255.0 + alpha * jet(cam)).clip(0, 1)

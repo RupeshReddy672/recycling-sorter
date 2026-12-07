@@ -73,3 +73,14 @@ def test_streamlit_app_classifies_an_example():
     at.selectbox[0].select("cardboard_1").run()
     assert not at.exception
     assert "Cardboard" in at.success[0].value
+
+
+def test_app_code_needs_only_requirements_txt():
+    """The deployed app must not import packages that requirements.txt does not install."""
+    import subprocess
+
+    code = ("import sys; sys.modules['matplotlib'] = None; sys.modules['sklearn'] = None\n"
+            "from PIL import Image; from src.inference import load_bundle, classify, explain\n"
+            "m, b = load_bundle('models/recycling_sorter.pt'); img = Image.open('examples/glass_1.jpg')\n"
+            "classify(m, img, b['classes']); explain(m, img)")
+    subprocess.run([sys.executable, "-c", code], cwd=ROOT, check=True)
