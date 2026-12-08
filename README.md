@@ -4,7 +4,7 @@
 
 Point a phone at household waste and the app says which bin it belongs in (cardboard, glass, metal, paper or plastic), with a Grad-CAM heatmap showing where the model looked.
 
-![App](images/app_screenshot.png)
+![The live app classifying a glass bottle, with its Grad-CAM heatmap](images/app_screenshot.png)
 
 ## The question
 
@@ -76,6 +76,10 @@ On correct predictions the heat sits on the object. On a clear jar misclassified
 
 The model loses 37 points outside its training conditions. Paper holds up (90%) and metal partly (70%), but cardboard (15%), glass (20%) and plastic (45%) collapse; most errors become "paper". Crushed, dirty items on concrete look nothing like clean items on white. Because the backbone is frozen, adding 50 landfill photos to training took seconds and lifted accuracy on the other 50 from 54% to 76%, while TrashNet validation stayed at 90%. Collecting data from the real setting matters more than model tuning.
 
+## Deployment
+
+The live app is `streamlit_app.py` on Streamlit Community Cloud, with CPU-only PyTorch from `requirements.txt`. The model is a single 8.2 MB file: EfficientNet-B0 with the logistic regression folded into its final `nn.Linear`, stored in float16. The app reuses `eval_transform` from training, so preprocessing in production is identical to evaluation. A Gradio version (`app.py`) is included for Hugging Face Spaces, which was not used because free accounts currently get no CPU quota there. A test runs the app code with matplotlib and scikit-learn blocked, to catch missing deployment dependencies.
+
 ## What did not work
 
 - Full fine-tuning, even with lower learning rates, milder augmentation, 30 epochs, frozen batch norm, or LP-FT (initialize from the linear probe, then fine-tune): 74% to 89% validation, never above the frozen model's 90%.
@@ -102,7 +106,7 @@ src/engine.py      training loop (AdamW, one-cycle, label smoothing, best epoch)
 src/gradcam.py     Grad-CAM with forward and backward hooks
 src/inference.py   load the bundle, classify, explain (used by the app)
 streamlit_app.py   Streamlit app (deployed on Streamlit Community Cloud)
-app.py             Gradio app (same model; for Hugging Face Spaces)
+app.py             Gradio version of the same app
 tests/             8 pytest tests
 ```
 
@@ -112,4 +116,4 @@ tests/             8 pytest tests
 - Add an "other / not recyclable" class so the app can say no.
 - Try fine-tuning again once there are several hundred photos per class.
 
-Built with PyTorch 2.15, timm 1.0, scikit-learn 1.9 and Gradio 6. TrashNet is MIT-licensed ([repository](https://github.com/garythung/trashnet)). RealWaste is CC BY-NC-SA 4.0: S. Single, S. Iranmanesh and R. Raad, "RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification Using Deep Learning", *Information* 14(12), 633, 2023.
+Built with PyTorch 2.15, timm 1.0, scikit-learn 1.9, Streamlit and Gradio. TrashNet is MIT-licensed ([repository](https://github.com/garythung/trashnet)). RealWaste is CC BY-NC-SA 4.0: S. Single, S. Iranmanesh and R. Raad, "RealWaste: A Novel Real-Life Data Set for Landfill Waste Classification Using Deep Learning", *Information* 14(12), 633, 2023.
